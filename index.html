@@ -3,373 +3,143 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pipe Track Hike Checklist</title>
+<title>Pipe Track Hike Checklist 🥾</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --green-dark: #2d5016;
-    --green-mid: #4a7c2e;
-    --green-light: #6fa344;
-    --green-pale: #e8f5e0;
-    --earth-warm: #8b6f47;
-    --earth-light: #d4c4a8;
-    --earth-bg: #faf7f2;
-    --text-primary: #2c2c2c;
-    --text-secondary: #5a5a5a;
-    --white: #ffffff;
-    --shadow: 0 2px 8px rgba(0,0,0,0.08);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: var(--earth-bg);
-    color: var(--text-primary);
-    min-height: 100vh;
-    padding-bottom: 2rem;
-  }
-
-  header {
-    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
-    color: var(--white);
-    padding: 1.5rem 1.25rem 1.25rem;
-    text-align: center;
-  }
-
-  header h1 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    margin-bottom: 0.25rem;
-  }
-
-  header p {
-    font-size: 0.9rem;
-    opacity: 0.85;
-    font-weight: 400;
-  }
-
-  .progress-wrap {
-    background: var(--white);
-    padding: 1rem 1.25rem;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    box-shadow: var(--shadow);
-  }
-
-  .progress-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.5rem;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-  }
-
-  .progress-count {
-    font-weight: 600;
-    color: var(--green-mid);
-  }
-
-  .progress-bar {
-    width: 100%;
-    height: 8px;
-    background: var(--green-pale);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--green-light), var(--green-mid));
-    border-radius: 4px;
-    transition: width 0.3s ease;
-    width: 0%;
-  }
-
-  .container {
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 0 1rem;
-  }
-
-  .category {
-    margin-top: 1.25rem;
-  }
-
-  .category-header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 0;
-    margin-bottom: 0.25rem;
-  }
-
-  .category-icon {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-  }
-
-  .category-header h2 {
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--earth-warm);
-  }
-
-  .checklist {
-    background: var(--white);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
-  }
-
-  .checklist-item {
-    display: flex;
-    align-items: center;
-    padding: 0.85rem 1rem;
-    border-bottom: 1px solid #f0ece6;
-    cursor: pointer;
-    transition: background 0.15s;
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
-  }
-
-  .checklist-item:last-child { border-bottom: none; }
-  .checklist-item:active { background: var(--green-pale); }
-
-  .check-box {
-    width: 22px;
-    height: 22px;
-    border: 2px solid #c4bfb4;
-    border-radius: 6px;
-    flex-shrink: 0;
-    margin-right: 0.75rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-  }
-
-  .checklist-item.checked .check-box {
-    background: var(--green-mid);
-    border-color: var(--green-mid);
-  }
-
-  .check-box svg {
-    width: 14px;
-    height: 14px;
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
-  .checklist-item.checked .check-box svg { opacity: 1; }
-
-  .item-label {
-    font-size: 0.95rem;
-    line-height: 1.3;
-    transition: color 0.2s;
-  }
-
-  .checklist-item.checked .item-label {
-    color: var(--text-secondary);
-    text-decoration: line-through;
-    text-decoration-color: #c4bfb4;
-  }
-
-  .reset-wrap {
-    text-align: center;
-    margin-top: 1.5rem;
-    padding-bottom: 1rem;
-  }
-
-  .reset-btn {
-    background: none;
-    border: 2px solid var(--earth-light);
-    color: var(--text-secondary);
-    padding: 0.6rem 1.5rem;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .reset-btn:active {
-    background: #fdf0f0;
-    border-color: #d4a0a0;
-    color: #8b4747;
-  }
-
-  .done-banner {
-    text-align: center;
-    padding: 1.25rem;
-    margin-top: 1.25rem;
-    background: var(--white);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    display: none;
-  }
-
-  .done-banner.visible { display: block; }
-
-  .done-banner svg {
-    width: 36px;
-    height: 36px;
-    color: var(--green-mid);
-    margin-bottom: 0.5rem;
-  }
-
-  .done-banner p {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--green-dark);
-  }
-
-  .done-banner .sub {
-    font-size: 0.85rem;
-    font-weight: 400;
-    color: var(--text-secondary);
-    margin-top: 0.25rem;
-  }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#f8f6f3;color:#2d2d2d;min-height:100vh;padding:20px}
+.container{max-width:480px;margin:0 auto}
+.header{text-align:center;padding:32px 0 24px}
+.header h1{font-size:1.6rem;font-weight:700;color:#1a1a1a;margin-bottom:4px}
+.header .subtitle{font-size:0.95rem;color:#6b6b6b;font-weight:400}
+.weather-card{background:linear-gradient(135deg,#4a90d9,#67b8de);border-radius:16px;padding:20px 24px;color:#fff;margin-bottom:24px;display:flex;align-items:center;gap:16px}
+.weather-card .temp{font-size:2.4rem;font-weight:700;line-height:1}
+.weather-card .details{font-size:0.85rem;opacity:0.9;line-height:1.5}
+.weather-card .details strong{font-weight:600}
+.trail-info{background:#fff;border-radius:16px;padding:20px 24px;margin-bottom:24px;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.trail-info h2{font-size:1rem;font-weight:600;margin-bottom:12px;color:#1a1a1a}
+.trail-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.stat{text-align:center}
+.stat .value{font-size:1.1rem;font-weight:700;color:#4a90d9}
+.stat .label{font-size:0.75rem;color:#888;margin-top:2px}
+.trail-note{margin-top:14px;font-size:0.85rem;color:#666;line-height:1.5;padding-top:14px;border-top:1px solid #f0f0f0}
+.section{background:#fff;border-radius:16px;padding:20px 24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.section h2{font-size:1rem;font-weight:600;margin-bottom:14px;color:#1a1a1a;display:flex;align-items:center;gap:8px}
+.section h2 .icon{font-size:1.2rem}
+.checklist{list-style:none}
+.checklist li{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #f5f5f5;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.checklist li:last-child{border-bottom:none}
+.checklist li .check{width:22px;height:22px;border-radius:6px;border:2px solid #d0d0d0;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;margin-top:1px}
+.checklist li.done .check{background:#4a90d9;border-color:#4a90d9}
+.checklist li.done .check::after{content:'';display:block;width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-2px}
+.checklist li.done .text{text-decoration:line-through;color:#aaa}
+.checklist li .text{font-size:0.9rem;line-height:1.4}
+.checklist li .text .sub{display:block;font-size:0.8rem;color:#999;margin-top:2px}
+.progress-bar{background:#eee;border-radius:100px;height:6px;margin-bottom:24px;overflow:hidden}
+.progress-bar .fill{background:linear-gradient(90deg,#4a90d9,#67b8de);height:100%;border-radius:100px;transition:width 0.4s ease;width:0%}
+.progress-text{text-align:center;font-size:0.8rem;color:#999;margin-bottom:8px}
+.footer{text-align:center;padding:24px 0;font-size:0.75rem;color:#bbb}
 </style>
 </head>
 <body>
-
-<header>
-  <h1>Pipe Track Hike Checklist</h1>
-  <p>Cape Town Family Adventure</p>
-</header>
-
-<div class="progress-wrap">
-  <div class="container">
-    <div class="progress-info">
-      <span>Progress</span>
-      <span class="progress-count" id="progressText">0 of 16</span>
-    </div>
-    <div class="progress-bar">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-  </div>
-</div>
-
 <div class="container">
+  <div class="header">
+    <h1>Pipe Track Hike</h1>
+    <div class="subtitle">Cape Town, March 17, 2026</div>
+  </div>
 
-  <div class="category">
-    <div class="category-header">
-      <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="#8b6f47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-      <h2>Essentials</h2>
+  <div class="weather-card">
+    <div class="temp">25°</div>
+    <div class="details">
+      <strong>Clear and sunny</strong><br>
+      Light wind from the south<br>
+      UV index: high (wear sunscreen!)
     </div>
-    <div class="checklist" id="essentials"></div>
   </div>
 
-  <div class="category">
-    <div class="category-header">
-      <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="#8b6f47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-      <h2>Snacks</h2>
+  <div class="trail-info">
+    <h2>Trail Info</h2>
+    <div class="trail-stats">
+      <div class="stat"><div class="value">6 km</div><div class="label">Distance</div></div>
+      <div class="stat"><div class="value">~2 hrs</div><div class="label">Duration</div></div>
+      <div class="stat"><div class="value">Easy</div><div class="label">Difficulty</div></div>
     </div>
-    <div class="checklist" id="snacks"></div>
+    <div class="trail-note">Starts at Kloof Nek parking area (end of Tafelberg Rd). The trail follows the old water pipe along Table Mountain's contour with minimal elevation change. Great for kids, and no scary drop-offs. Stunning views of the Twelve Apostles and Atlantic coast.</div>
   </div>
 
-  <div class="category">
-    <div class="category-header">
-      <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="#8b6f47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      <h2>Nice to Have</h2>
-    </div>
-    <div class="checklist" id="nicetohave"></div>
+  <div class="progress-text" id="progressText">0 of 16 packed</div>
+  <div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+
+  <div class="section">
+    <h2><span class="icon">💧</span> Hydration & Snacks</h2>
+    <ul class="checklist" id="snacks">
+      <li><div class="check"></div><div class="text">Water bottles (1L+ per person)<span class="sub">Freeze one overnight for cold water on the trail</span></div></li>
+      <li><div class="check"></div><div class="text">Biltong<span class="sub">Classic SA hiking snack, great protein</span></div></li>
+      <li><div class="check"></div><div class="text">Dried fruit (mango, apricot)<span class="sub">Natural energy boost for the little one</span></div></li>
+      <li><div class="check"></div><div class="text">Sandwiches or crackers</div></li>
+      <li><div class="check"></div><div class="text">Chocolate or granola bars<span class="sub">End-of-hike reward</span></div></li>
+    </ul>
   </div>
 
-  <div class="done-banner" id="doneBanner">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-    <p>All packed!</p>
-    <p class="sub">Time to hit the trail.</p>
+  <div class="section">
+    <h2><span class="icon">👕</span> Clothing & Gear</h2>
+    <ul class="checklist" id="gear">
+      <li><div class="check"></div><div class="text">Comfortable shoes with good grip<span class="sub">Trail runners or hiking shoes, no flip-flops</span></div></li>
+      <li><div class="check"></div><div class="text">Light jacket or windbreaker<span class="sub">Cape Town wind can pick up suddenly</span></div></li>
+      <li><div class="check"></div><div class="text">Hats for both of you<span class="sub">Sun protection is non-negotiable</span></div></li>
+      <li><div class="check"></div><div class="text">Sunscreen (SPF 50+)<span class="sub">Apply before you leave, reapply at the halfway point</span></div></li>
+      <li><div class="check"></div><div class="text">Sunglasses</div></li>
+    </ul>
   </div>
 
-  <div class="reset-wrap">
-    <button class="reset-btn" id="resetBtn">Reset All</button>
+  <div class="section">
+    <h2><span class="icon">🎒</span> Essentials</h2>
+    <ul class="checklist" id="essentials">
+      <li><div class="check"></div><div class="text">Phone (fully charged)<span class="sub">For maps, photos, and emergencies</span></div></li>
+      <li><div class="check"></div><div class="text">Small first-aid kit<span class="sub">Plasters, antiseptic wipes, any kid meds</span></div></li>
+      <li><div class="check"></div><div class="text">Small backpack<span class="sub">Something comfortable to carry everything in</span></div></li>
+      <li><div class="check"></div><div class="text">Tissues or wet wipes</div></li>
+      <li><div class="check"></div><div class="text">Plastic bag for rubbish<span class="sub">Leave no trace</span></div></li>
+      <li><div class="check"></div><div class="text">Camera (optional)<span class="sub">The views are worth it</span></div></li>
+    </ul>
   </div>
 
+  <div class="footer">Built by Sage for Aaron</div>
 </div>
 
 <script>
-const items = {
-  essentials: [
-    "Water bottles (enough for two)",
-    "Sunscreen (SPF 50+)",
-    "Hats for sun protection",
-    "Light jacket or windbreaker",
-    "Comfortable hiking shoes with grip",
-    "Fully charged phone",
-    "Small first aid kit"
-  ],
-  snacks: [
-    "Biltong",
-    "Dried fruit (mango or apricot)",
-    "Sandwiches or crackers",
-    "Granola bars or chocolate treats"
-  ],
-  nicetohave: [
-    "Camera or binoculars",
-    "Small backpack",
-    "Wet wipes",
-    "Tissues",
-    "Reusable bags for rubbish"
-  ]
-};
+const items = document.querySelectorAll('.checklist li');
+const total = items.length;
+const KEY = 'pipe-track-checklist';
 
-const STORAGE_KEY = "pipetrack_checked";
-let checked = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-
-const checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-
-function itemId(cat, idx) { return cat + "_" + idx; }
-
-function render() {
-  Object.keys(items).forEach(cat => {
-    const container = document.getElementById(cat);
-    container.innerHTML = "";
-    items[cat].forEach((label, idx) => {
-      const id = itemId(cat, idx);
-      const div = document.createElement("div");
-      div.className = "checklist-item" + (checked[id] ? " checked" : "");
-      div.innerHTML = '<div class="check-box">' + checkSvg + '</div><span class="item-label">' + label + '</span>';
-      div.addEventListener("click", () => toggle(id));
-      container.appendChild(div);
-    });
-  });
-  updateProgress();
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { return {}; }
 }
 
-function toggle(id) {
-  checked[id] = !checked[id];
-  if (!checked[id]) delete checked[id];
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(checked));
-  render();
+function save(state) {
+  localStorage.setItem(KEY, JSON.stringify(state));
 }
 
 function updateProgress() {
-  let total = 0;
-  Object.values(items).forEach(arr => total += arr.length);
-  const done = Object.keys(checked).length;
-  document.getElementById("progressText").textContent = done + " of " + total;
-  document.getElementById("progressFill").style.width = (done / total * 100) + "%";
-  document.getElementById("doneBanner").className = "done-banner" + (done === total ? " visible" : "");
+  const state = load();
+  const done = Object.values(state).filter(Boolean).length;
+  document.getElementById('progressText').textContent = done + ' of ' + total + ' packed';
+  document.getElementById('progressFill').style.width = (done / total * 100) + '%';
 }
 
-document.getElementById("resetBtn").addEventListener("click", () => {
-  if (confirm("Reset all items?")) {
-    checked = {};
-    localStorage.removeItem(STORAGE_KEY);
-    render();
-  }
+const state = load();
+items.forEach((li, i) => {
+  if (state[i]) li.classList.add('done');
+  li.addEventListener('click', () => {
+    const s = load();
+    s[i] = !s[i];
+    save(s);
+    li.classList.toggle('done');
+    updateProgress();
+  });
 });
-
-render();
+updateProgress();
 </script>
-
 </body>
 </html>
